@@ -10,6 +10,37 @@ An Android app built with Flutter for controlling an Arduino-based robot over Bl
 - **Servo angle readouts** that estimate motion locally and update when compatible firmware sends angle feedback.
 - **Xbox Program Mode** for recording and replaying movement sequences with the A, B, X, and Y buttons.
 
+## Project structure
+
+```text
+.
+├── android/
+│   ├── app/
+│   │   ├── build.gradle.kts          # Android app build and signing
+│   │   └── src/
+│   │       ├── main/
+│   │       │   ├── AndroidManifest.xml
+│   │       │   ├── kotlin/com/example/robot_arm_controller/
+│   │       │   │   └── MainActivity.kt  # Native gamepad event handling
+│   │       │   └── res/                 # App icons, themes, and launch screens
+│   │       ├── debug/                   # Debug manifest
+│   │       └── profile/                 # Profile manifest
+│   ├── gradle/wrapper/                 # Gradle distribution configuration
+│   ├── build.gradle.kts
+│   ├── gradle.properties
+│   └── settings.gradle.kts
+├── lib/
+│   ├── main.dart                       # Flutter UI, Bluetooth, and Xbox controls
+│   └── xbox_robot_controller_V2.py     # Optional Windows controller
+├── test/
+│   └── widget_test.dart
+├── analysis_options.yaml
+├── pubspec.yaml                        # Flutter dependencies and version
+├── pubspec.lock
+├── README.md
+└── RELEASE_CHECKLIST.md
+```
+
 ## Android setup
 
 1. Install Flutter and the Android toolchain. Run `flutter doctor` to check your setup.
